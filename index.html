@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thando's Daily Grind | Specialty Coffee</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">Thando's Daily Grind</div>
+            <ul>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#menu">Menu</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Brewed With Love, Served With Soul.</h1>
+            <p>Discover Barcelona's Finest Specialty Coffee.</p>
+            <div id="status-badge" class="badge">Checking status...</div>
+            <br>
+            <a href="#menu" class="btn">Explore Menu</a>
+        </div>
+    </section>
+
+    <section id="menu">
+        <h2>Our Seasonal Menu</h2>
+        <div class="tab-container">
+            <button class="tab-btn active" onclick="openTab(event, 'coffee')">Coffee</button>
+            <button class="tab-btn" onclick="openTab(event, 'treats')">Treats</button>
+        </div>
+
+        <div id="coffee" class="tab-content" style="display:block;">
+            <div class="menu-grid">
+                <div class="menu-item"><h3>Mzansi Espresso</h3><p>Bold, Strong, single-origin.</p><span>€2.25</span></div>
+                <div class="menu-item"><h3>Flat White</h3><p>Silky steamed milk.</p><span>€3.50</span></div>
+                <div class="menu-item"><h3>Kasi Cold Brew</h3><p>12-hour signature roast blend.</p><span>€4.50</span></div>
+            </div>
+        </div>
+
+        <div id="treats" class="tab-content" style="display:none;">
+            <div class="menu-grid">
+                <div class="menu-item"><h3>Ncube Crescent</h3><p>From oven to plate.</p><span>€2.75</span></div>
+                <div class="menu-item"><h3>uThando Brownie</h3><p>Dark chocolate chunks & sea salt.</p><span>€3.00</span></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Visit Us in El Raval</h2>
+        <p>Calle de Ferlandina 87, 08001 Barcelona, Spain</p>
+        
+        <div class="contact-container" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 30px; padding: 20px;">
+            <div class="map-box">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2993.4567!2d2.1634!3d41.3815!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12a4a2f7c6e7e7e7%3A0x123456789abcdef!2sCarrer%20de%20Ferlandina%2C%2087%2C%2008001%20Barcelona%2C%20Spain!5e0!3m2!1sen!2ses!4v1700000000000" width="100%" height="300" style="border:0; border-radius: 15px;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+
+            <form id="contact-form" style="flex: 1; max-width: 400px; text-align: left;">
+                <input type="text" placeholder="Name" required style="width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #ddd;">
+                <input type="email" placeholder="Email" required style="width: 100%; padding: 12px; margin-bottom: 10px; border-radius: 5px; border: 1px solid #ddd;">
+                <textarea placeholder="Message" style="width: 100%; padding: 12px; margin-bottom: 10px; height: 100px; border-radius: 5px; border: 1px solid #ddd;"></textarea>
+                <button type="submit" class="btn" style="width: 100%;">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Thando's Daily Grind. Open Every Day 09:00 - 22:00.</p>
+    </footer>
+
+    <script>
+    function openTab(evt, categoryName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) { tabcontent[i].style.display = "none"; }
+        tablinks = document.getElementsByClassName("tab-btn");
+        for (i = 0; i < tablinks.length; i++) { tablinks[i].className = tablinks[i].className.replace(" active", ""); }
+        document.getElementById(categoryName).style.display = "block";
+        evt.currentTarget.className += " active";
+    }
+
+    function updateStatus() {
+        const now = new Date();
+        const hour = now.getHours();
+        const badge = document.getElementById('status-badge');
+        // Open 09:00 to 22:00
+        if (hour >= 9 && hour < 22) {
+            badge.innerHTML = "🟢 Open Now at Calle de Ferlandina!";
+            badge.style.background = "#28a745";
+        } else {
+            badge.innerHTML = "🔴 Currently Closed - Open at 09:00 AM";
+            badge.style.background = "#dc3545";
+        }
+    }
+    updateStatus();
+    </script>
+</body>
+</html>

@@ -1,0 +1,171 @@
+/* Base Styles */
+body { 
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+    margin: 0; 
+    line-height: 1.6; 
+    color: #333; 
+    background-color: #fdfaf7; 
+}
+
+header { 
+    background: #2c1e1a; 
+    color: #fff; 
+    padding: 1rem 0; 
+    position: sticky; 
+    top: 0; 
+    z-index: 1000; 
+}
+
+nav { 
+    display: flex; 
+    justify-content: space-around; 
+    align-items: center; 
+}
+
+nav ul { 
+    list-style: none; 
+    display: flex; 
+}
+
+nav ul li { margin-left: 20px; }
+
+nav ul li a { 
+    color: #fff; 
+    text-decoration: none; 
+    font-weight: bold; 
+    transition: 0.3s;
+}
+
+nav ul li a:hover { color: #d4a373; }
+
+/* Hero Section */
+.hero { 
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085');
+    background-size: cover; 
+    background-position: center;
+    height: 70vh; 
+    display: flex; 
+    align-items: center; 
+    justify-content: center; 
+    text-align: center; 
+    color: white;
+    padding: 0 20px;
+}
+
+/* Live Status Badge (AC 4.2) */
+.badge {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 30px;
+    color: white;
+    font-weight: bold;
+    margin-bottom: 20px;
+    font-size: 1rem;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* Menu Tabs (AC 2.1) */
+.tab-container { 
+    text-align: center; 
+    margin: 40px 0 20px; 
+}
+
+.tab-btn {
+    background: #f4f4f4; 
+    border: 2px solid #6f4e37; 
+    color: #6f4e37;
+    padding: 12px 35px; 
+    cursor: pointer; 
+    font-weight: bold; 
+    transition: 0.3s;
+    border-radius: 25px; 
+    margin: 5px 10px;
+}
+
+.tab-btn.active, .tab-btn:hover { 
+    background: #6f4e37; 
+    color: #fff; 
+}
+
+/* Menu Grid */
+.menu-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 25px; 
+    padding: 20px 10% 60px; 
+}
+
+.menu-item { 
+    background: white;
+    border: 1px solid #eee; 
+    padding: 25px; 
+    border-radius: 12px; 
+    text-align: center; 
+    box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease;
+}
+
+.menu-item:hover { transform: translateY(-5px); }
+
+.menu-item h3 { margin-top: 0; color: #2c1e1a; }
+
+.menu-item span { 
+    font-weight: bold; 
+    color: #6f4e37; 
+    font-size: 1.2rem; 
+    display: block;
+    margin-top: 10px;
+}
+
+/* Contact Section & Map (AC 3.1) */
+#contact { 
+    background: #fff; 
+    padding: 80px 20px; 
+    text-align: center; 
+}
+
+.map-box {
+    flex: 1;
+    min-width: 300px;
+    max-width: 500px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.btn { 
+    background: #6f4e37; 
+    color: white; 
+    padding: 15px 30px; 
+    text-decoration: none; 
+    border-radius: 5px; 
+    border: none; 
+    cursor: pointer; 
+    font-size: 1rem;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn:hover { background: #4e3625; }
+
+/* Footer */
+footer { 
+    background: #2c1e1a; 
+    color: white; 
+    text-align: center; 
+    padding: 30px 0; 
+}
+
+/* Animations */
+.tab-content { animation: fadeIn 0.6s ease; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+/* Mobile Responsiveness (AC 2.1) */
+@media (max-width: 768px) {
+    nav { flex-direction: column; padding: 10px; }
+    nav ul { padding: 0; margin-top: 15px; }
+    nav ul li { margin: 5px 10px; }
+    .hero h1 { font-size: 2rem; }
+    .map-box { order: 2; }
+    #contact-form { order: 1; }
+}
